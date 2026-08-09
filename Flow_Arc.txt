@@ -1,0 +1,40 @@
+                  CLIENT
+                    │
+                    │
+                    │ GET /recruitment-service/api/jobs
+                    ▼
+            ┌─────────────────┐
+            │  API GATEWAY    │
+            │     :8762       │
+            └────────┬────────┘
+                     │
+                     │ Path predicate
+                     │ /recruitment-service/**
+                     ▼
+            ┌─────────────────┐
+            │  Route matched  │
+            └────────┬────────┘
+                     │
+                     │ lb://recruitment-service
+                     ▼
+            ┌─────────────────┐
+            │  Load Balancer  │
+            └────────┬────────┘
+                     │
+                     │ Find service
+                     ▼
+            ┌─────────────────┐
+            │  Eureka :8761   │
+            │ Service Registry│
+            └────────┬────────┘
+                     │
+                     │ RECRUITMENT-SERVICE
+                     │ localhost:8082
+                     ▼
+            ┌─────────────────┐
+            │  Recruitment    │
+            │  Service :8082  │
+            └────────┬────────┘
+                     │
+                     ▼
+                 /api/jobs
